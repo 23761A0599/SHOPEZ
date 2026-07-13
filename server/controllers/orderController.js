@@ -1,25 +1,18 @@
 const Order = require("../models/Order");
 
+// Create Order
 const createOrder = async (req, res) => {
   try {
-    console.log("================================");
-    console.log("REQ BODY RECEIVED:");
-    console.log(req.body);
-    console.log("================================");
+    const orderData = {
+      ...req.body,
+      user: req.user.id,
+    };
 
-    const order = await Order.create(req.body);
-
-    console.log("================================");
-    console.log("ORDER SAVED:");
-    console.log(order);
-    console.log("================================");
+    const order = await Order.create(orderData);
 
     res.status(201).json(order);
   } catch (error) {
-    console.log("================================");
-    console.log("ORDER ERROR:");
     console.log(error);
-    console.log("================================");
 
     res.status(500).json({
       message: error.message,
@@ -27,35 +20,25 @@ const createOrder = async (req, res) => {
   }
 };
 
+// Get Orders
 const getOrders = async (req, res) => {
   try {
-    const userId = req.query.userId;
+    let orders;
 
-    console.log("================================");
-    console.log("USER ID RECEIVED:", userId);
-    console.log("================================");
-
-    if (userId) {
-      const orders = await Order.find({
-        user: userId,
+    // Admin can see all orders
+    if (req.user.isAdmin) {
+      orders = await Order.find().sort({
+        createdAt: -1,
+      });
+    }
+    // Normal users can only see their own orders
+    else {
+      orders = await Order.find({
+        user: req.user.id,
       }).sort({
         createdAt: -1,
       });
-
-      console.log(
-        `Found ${orders.length} orders for user ${userId}`
-      );
-
-      return res.json(orders);
     }
-
-    const orders = await Order.find().sort({
-      createdAt: -1,
-    });
-
-    console.log(
-      `Returning all ${orders.length} orders`
-    );
 
     res.json(orders);
   } catch (error) {
@@ -67,10 +50,8 @@ const getOrders = async (req, res) => {
   }
 };
 
-const updateOrderStatus = async (
-  req,
-  res
-) => {
+// Update Order Status (Admin Only)
+const updateOrderStatus = async (req, res) => {
   try {
     const order = await Order.findById(
       req.params.id

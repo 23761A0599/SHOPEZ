@@ -1,7 +1,7 @@
 import axios from "axios";
+import BASE_URL from "../config";
 
-const API_URL =
-  "http://localhost:5000/api/orders";
+const API_URL = `${BASE_URL}/api/orders`;
 
 export const getOrders = async (
   userId = null
@@ -12,9 +12,7 @@ export const getOrders = async (
     url += `?userId=${userId}`;
   }
 
-  const { data } = await axios.get(
-    url
-  );
+  const { data } = await axios.get(url);
 
   return data;
 };

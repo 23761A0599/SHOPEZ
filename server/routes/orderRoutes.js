@@ -8,10 +8,20 @@ const {
   updateOrderStatus,
 } = require("../controllers/orderController");
 
-router.post("/", createOrder);
+const {
+  protect,
+  admin,
+} = require("../middleware/authMiddleware");
 
-router.get("/", getOrders);
+router.post("/", protect, createOrder);
 
-router.put("/:id", updateOrderStatus);
+router.get("/", protect, getOrders);
+
+router.put(
+  "/:id",
+  protect,
+  admin,
+  updateOrderStatus
+);
 
 module.exports = router;

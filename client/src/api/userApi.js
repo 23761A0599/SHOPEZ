@@ -1,8 +1,11 @@
 import axios from "axios";
+import BASE_URL from "../config";
 
-const API_URL = "http://localhost:5000/api/users";
+const API_URL = `${BASE_URL}/api/users`;
 
-export const registerUser = async (userData) => {
+export const registerUser = async (
+  userData
+) => {
   const { data } = await axios.post(
     `${API_URL}/register`,
     userData
@@ -11,7 +14,9 @@ export const registerUser = async (userData) => {
   return data;
 };
 
-export const loginUser = async (userData) => {
+export const loginUser = async (
+  userData
+) => {
   const { data } = await axios.post(
     `${API_URL}/login`,
     userData

@@ -76,7 +76,9 @@ function ProductDetails() {
     setReviewText("");
     setRating(5);
 
-    toast.success("Review Added Successfully!");
+    toast.success(
+      "Review Added Successfully!"
+    );
   };
 
   if (!product) {
@@ -100,18 +102,24 @@ function ProductDetails() {
             "0 2px 10px rgba(0,0,0,0.1)",
         }}
       >
+        {/* Product Image */}
         <img
-          src={`/images/${product.image}`}
+          src={product.image}
           alt={product.name}
           style={{
             width: "250px",
             height: "250px",
             objectFit: "contain",
             display: "block",
-            margin: "0 auto",
+            margin: "0 auto 20px",
+          }}
+          onError={(e) => {
+            e.target.src =
+              "https://via.placeholder.com/250?text=No+Image";
           }}
         />
 
+        {/* Product Details */}
         <h1>{product.name}</h1>
 
         <p>{product.description}</p>
@@ -141,6 +149,7 @@ function ProductDetails() {
           }}
         />
 
+        {/* Review Form */}
         <h2>⭐ Product Reviews</h2>
 
         <div
@@ -213,6 +222,7 @@ function ProductDetails() {
           </button>
         </div>
 
+        {/* Reviews List */}
         <h3>Customer Reviews</h3>
 
         {reviews.length === 0 ? (

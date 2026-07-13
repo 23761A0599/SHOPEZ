@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import { toast } from "react-toastify";
 import "./AdminDashboard.css";
+import BASE_URL from "../config";
 
 function AdminDashboard() {
   const [products, setProducts] =
@@ -22,7 +23,7 @@ function AdminDashboard() {
   const fetchProducts = async () => {
     try {
       const { data } = await axios.get(
-        "http://localhost:5000/api/products"
+        `${BASE_URL}/api/products`
       );
 
       setProducts(data);
@@ -46,7 +47,7 @@ function AdminDashboard() {
 
     try {
       await axios.delete(
-        `http://localhost:5000/api/products/${id}`
+        `${BASE_URL}/api/products/${id}`
       );
 
       setProducts(
