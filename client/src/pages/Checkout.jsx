@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
@@ -20,6 +20,17 @@ function Checkout() {
     localStorage.getItem("userInfo")
   );
 
+  // Protect Checkout Page
+  useEffect(() => {
+    if (!userInfo) {
+      toast.error(
+        "Please login to continue"
+      );
+
+      navigate("/login");
+    }
+  }, [userInfo, navigate]);
+
   const totalPrice = cartItems.reduce(
     (total, item) =>
       total + item.price * item.qty,
@@ -34,6 +45,17 @@ function Checkout() {
 
   const placeOrderHandler =
     async () => {
+      // Extra protection
+      if (!userInfo) {
+        toast.error(
+          "Please login first"
+        );
+
+        navigate("/login");
+
+        return;
+      }
+
       if (
         !name ||
         !address ||
@@ -42,18 +64,18 @@ function Checkout() {
         toast.error(
           "Please fill all fields"
         );
+
         return;
       }
 
       try {
         const orderData = {
-          // NEW FIELD
-          user: userInfo?._id,
+          user: userInfo._id,
 
           customerName: name,
 
           customerEmail:
-            userInfo?.email || "",
+            userInfo.email,
 
           address,
 
@@ -73,7 +95,11 @@ function Checkout() {
 
           totalPrice,
         };
-        console.log("ORDER DATA:", orderData);
+
+        console.log(
+          "ORDER DATA:",
+          orderData
+        );
 
         await createOrder(
           orderData
