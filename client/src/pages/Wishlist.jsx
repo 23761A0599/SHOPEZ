@@ -9,18 +9,17 @@ function Wishlist() {
 
   useEffect(() => {
     const items =
-      JSON.parse(
-        localStorage.getItem("wishlist")
-      ) || [];
+      JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    console.log("Wishlist Items:", items);
 
     setWishlist(items);
   }, []);
 
   const removeWishlist = (id) => {
-    const updatedWishlist =
-      wishlist.filter(
-        (item) => item._id !== id
-      );
+    const updatedWishlist = wishlist.filter(
+      (item) => item._id !== id
+    );
 
     setWishlist(updatedWishlist);
 
@@ -29,19 +28,13 @@ function Wishlist() {
       JSON.stringify(updatedWishlist)
     );
 
-    toast.info(
-      "Removed from Wishlist"
-    );
+    toast.info("Removed from Wishlist");
   };
 
   const moveToCart = (product) => {
     addToCart(product);
-
     removeWishlist(product._id);
-
-    toast.success(
-      `${product.name} added to cart`
-    );
+    toast.success(`${product.name} added to cart`);
   };
 
   return (
@@ -53,12 +46,14 @@ function Wishlist() {
       ) : (
         <div className="product-grid">
           {wishlist.map((item) => (
-            <div
-              className="card"
-              key={item._id}
-            >
+            <div className="card" key={item._id}>
               <img
-                src={`/images/${item.image}`}
+                src={
+                  item.image ||
+                  item.imageUrl ||
+                  (item.images && item.images[0]) ||
+                  "https://via.placeholder.com/300"
+                }
                 alt={item.name}
                 className="product-image"
               />
@@ -69,9 +64,7 @@ function Wishlist() {
 
               <button
                 className="cart-btn"
-                onClick={() =>
-                  moveToCart(item)
-                }
+                onClick={() => moveToCart(item)}
               >
                 Move To Cart
               </button>
@@ -83,9 +76,7 @@ function Wishlist() {
                   background: "red",
                 }}
                 onClick={() =>
-                  removeWishlist(
-                    item._id
-                  )
+                  removeWishlist(item._id)
                 }
               >
                 Remove
