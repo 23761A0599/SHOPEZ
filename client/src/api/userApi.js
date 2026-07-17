@@ -24,3 +24,22 @@ export const loginUser = async (
 
   return data;
 };
+
+export const getAllUsers = async () => {
+  const userInfo = JSON.parse(
+    localStorage.getItem("userInfo")
+  );
+
+  const config = {
+    headers: {
+      Authorization: `Bearer ${userInfo.token}`,
+    },
+  };
+
+  const { data } = await axios.get(
+    `${API_URL}/all`,
+    config
+  );
+
+  return data;
+};

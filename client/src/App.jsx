@@ -18,6 +18,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminOrders from "./pages/AdminOrders";
 import AddProduct from "./pages/AddProduct";
 import EditProduct from "./pages/EditProduct";
+import AdminUsers from "./pages/AdminUsers";
 
 function App() {
   return (
@@ -25,9 +26,10 @@ function App() {
       <Navbar />
 
       <Routes>
-        {/* Public Routes */}
-
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
         <Route
           path="/login"
@@ -46,10 +48,10 @@ function App() {
 
         <Route
           path="/product/:id"
-          element={<ProductDetails />}
+          element={
+            <ProductDetails />
+          }
         />
-
-        {/* Protected User Routes */}
 
         <Route
           path="/profile"
@@ -87,8 +89,6 @@ function App() {
           }
         />
 
-        {/* Admin Routes */}
-
         <Route
           path="/admin"
           element={
@@ -103,6 +103,15 @@ function App() {
           element={
             <AdminRoute>
               <AdminOrders />
+            </AdminRoute>
+          }
+        />
+
+        <Route
+          path="/admin/users"
+          element={
+            <AdminRoute>
+              <AdminUsers />
             </AdminRoute>
           }
         />

@@ -5,21 +5,28 @@ import { CartContext } from "../context/CartContext";
 function Navbar() {
   const navigate = useNavigate();
 
-  const { cartItems } = useContext(CartContext);
+  const { cartItems } =
+    useContext(CartContext);
 
   const userInfo = JSON.parse(
-    localStorage.getItem("userInfo")
+    localStorage.getItem(
+      "userInfo"
+    )
   );
 
   const logoutHandler = () => {
-    localStorage.removeItem("userInfo");
+    localStorage.removeItem(
+      "userInfo"
+    );
     navigate("/login");
   };
 
-  const totalCartItems = cartItems.reduce(
-    (total, item) => total + item.qty,
-    0
-  );
+  const totalCartItems =
+    cartItems.reduce(
+      (total, item) =>
+        total + item.qty,
+      0
+    );
 
   return (
     <nav className="navbar">
@@ -27,7 +34,8 @@ function Navbar() {
         <Link
           to="/"
           style={{
-            textDecoration: "none",
+            textDecoration:
+              "none",
             color: "white",
           }}
         >
@@ -36,10 +44,13 @@ function Navbar() {
       </h2>
 
       <div className="nav-links">
-        <Link to="/">Home</Link>
+        <Link to="/">
+          Home
+        </Link>
 
         <Link to="/cart">
-          Cart ({totalCartItems})
+          Cart (
+          {totalCartItems})
         </Link>
 
         <Link to="/wishlist">
@@ -65,6 +76,10 @@ function Navbar() {
             <Link to="/admin/orders">
               Admin Orders
             </Link>
+
+            <Link to="/admin/users">
+              Admin Users
+            </Link>
           </>
         )}
 
@@ -72,18 +87,24 @@ function Navbar() {
           <>
             <span
               style={{
-                color: "white",
-                fontWeight: "bold",
+                color:
+                  "white",
+                fontWeight:
+                  "bold",
               }}
             >
               {userInfo.name}
             </span>
 
             <button
-              onClick={logoutHandler}
+              onClick={
+                logoutHandler
+              }
               style={{
-                padding: "6px 12px",
-                cursor: "pointer",
+                padding:
+                  "6px 12px",
+                cursor:
+                  "pointer",
               }}
             >
               Logout
