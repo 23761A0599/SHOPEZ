@@ -45,6 +45,18 @@ The platform allows users to browse products, manage carts, place orders, and ma
 - Mongoose
 - JWT Authentication
 - bcryptjs
+  ## Demo Admin Account
+
+For project evaluation and testing:
+
+**Admin Email:** yadavsubbu2004@gmail.com  
+**Admin Password:** 39514699891
+
+### Admin Features
+- Manage Products
+- Manage Orders
+- Update Order Status
+- Manage Users
 
 ## Deployment
 
